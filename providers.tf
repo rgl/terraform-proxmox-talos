@@ -18,7 +18,7 @@ terraform {
     # see https://github.com/bpg/terraform-provider-proxmox
     proxmox = {
       source  = "bpg/proxmox"
-      version = "0.109.0"
+      version = "0.122.0"
     }
     # see https://registry.terraform.io/providers/siderolabs/talos
     # see https://github.com/siderolabs/terraform-provider-talos
@@ -44,6 +44,7 @@ terraform {
 provider "proxmox" {
   tmp_dir = "tmp"
   ssh {
+    username = var.proxmox_pve_node_username
     node {
       name    = var.proxmox_pve_node_name
       address = var.proxmox_pve_node_address

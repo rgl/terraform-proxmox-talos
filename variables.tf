@@ -1,3 +1,8 @@
+variable "proxmox_pve_node_username" {
+  type    = string
+  default = "vagrant"
+}
+
 variable "proxmox_pve_node_name" {
   type    = string
   default = "pve"
