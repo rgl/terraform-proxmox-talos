@@ -2,7 +2,7 @@
 
 [![Lint](https://github.com/rgl/terraform-proxmox-talos/actions/workflows/lint.yml/badge.svg)](https://github.com/rgl/terraform-proxmox-talos/actions/workflows/lint.yml)
 
-An example [Talos Linux](https://www.talos.dev) Kubernetes cluster in Proxmox QEMU/KVM Virtual Machines using terraform.
+An example [Talos Linux](https://www.siderolabs.com/talos-linux) Kubernetes cluster in Proxmox QEMU/KVM Virtual Machines using terraform.
 
 [Cilium](https://cilium.io) is used to augment the Networking (e.g. the [`LoadBalancer`](https://cilium.io/use-cases/load-balancer/) and [`Ingress`](https://docs.cilium.io/en/stable/network/servicemesh/ingress/) controllers), Observability (e.g. [Service Map](https://cilium.io/use-cases/service-map/)), and Security (e.g. [Network Policy](https://cilium.io/use-cases/network-policy/)).
 
@@ -67,7 +67,7 @@ Install talosctl:
 ```bash
 # see https://github.com/siderolabs/talos/releases
 # renovate: datasource=github-releases depName=siderolabs/talos
-talos_version='1.13.12'
+talos_version='1.14.6'
 wget https://github.com/siderolabs/talos/releases/download/v$talos_version/talosctl-linux-amd64
 sudo install talosctl-linux-amd64 /usr/local/bin/talosctl
 rm talosctl-linux-amd64
@@ -433,19 +433,13 @@ List this repository dependencies (and which have newer versions):
 GITHUB_COM_TOKEN='YOUR_GITHUB_PERSONAL_TOKEN' ./renovate.sh
 ```
 
-Update the talos extensions to match the talos version:
-
-```bash
-./do update-talos-extensions
-```
-
 # Troubleshoot
 
 Talos:
 
 ```bash
-# see https://docs.siderolabs.com/talos/v1.13/troubleshooting/troubleshooting
-# see https://docs.siderolabs.com/talos/v1.13/troubleshooting/talosctl-debug
+# see https://docs.siderolabs.com/talos/v1.14/troubleshooting/troubleshooting
+# see https://docs.siderolabs.com/talos/v1.14/troubleshooting/talosctl-debug
 talosctl -n $all support && rm -rf support && 7z x -osupport support.zip && code support
 talosctl -n $c0 debug docker.io/library/alpine:3.23
 talosctl -n $c0 service ext-qemu-guest-agent status
